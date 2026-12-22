@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maheshwar M portfolio</title>
-<meta name="claude:search" content="Portfolio website for Maheshwar M, a software engineer and developer based in India, laid out like an X (Twitter) profile: banner, bio and tabs for About+ (technical skills, experience, education, about), Projects, Blog and Contact. Dark-first with a light theme."><meta name="claude:viewport-fit-sides" content="cover">
+<title>Maheshwar M</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Website for Maheshwar M, a software engineer and developer based in India, laid out like an X (Twitter) profile: banner, bio and tabs for About+ (technical skills, experience, education, about), Projects, Blog and Contact. Dark-first with a light theme."><meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{
   --bg:#000;
@@ -296,25 +297,20 @@ h1,h2,p{margin:0}
   var list=document.getElementById('list');
   var tabs=document.querySelectorAll('.tabs [role=tab]');
 
-  function show(k,keep){
+  function show(k){
     if(!data[k]) k='about';
     list.innerHTML=data[k];
     list.setAttribute('aria-labelledby','t-'+k);
     list.dataset.tab=k;
     tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.tab===k))});
+    if(location.hash){
+      history.replaceState(null,'',location.pathname+location.search);
+    }
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){
-    var k=t.dataset.tab;
-    if(location.hash==='#'+k) show(k); else location.hash=k;
+    show(t.dataset.tab);
   })});
-  function route(){
-    var k=location.hash.replace('#','');
-    show(tabNames.indexOf(k)>-1?k:'about');
-    var top=document.querySelector('.tabs').getBoundingClientRect().top+window.scrollY-53;
-    if(window.scrollY>top)window.scrollTo(0,Math.max(0,top));
-  }
-  window.addEventListener('hashchange',route);
-  route();
+  show('about');
 
   function toast(msg){
     var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;
